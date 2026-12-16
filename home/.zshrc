@@ -79,3 +79,4 @@ export CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1
 # >>> Codex installer >>>
 export PATH="/home/thanhbinh/.local/bin:$PATH"
 # <<< Codex installer <<<
+export PATH="$HOME/.local/bin:$PATH"

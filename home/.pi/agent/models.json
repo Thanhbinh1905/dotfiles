@@ -1,8 +1,15 @@
 {
   "providers": {
     "openai": {
-      "baseUrl": "http://127.0.0.1:8317/v1",
-      "apiKey": "sk-gxTXjd49jYkwxbAFky38x6ncswsU2YkvBABmbblVKmmfH6dq",
+      // 9router listens on this machine's Tailscale IP only.
+      "baseUrl": "http://100.73.204.12:20128/v1",
+      // The proxy key never lives in this repo. pi reads it on demand from
+      // ~/.pi/agent/9router.local (mode 0600). A missing or empty file makes pi
+      // fail with "Failed to resolve API key ... from shell command".
+      "apiKey": "!cat \"$HOME/.pi/agent/9router.local\"",
+      // The Codex backend rejects `prompt_cache_options` with a 400. pi only
+      // sends that field when cache retention is "none" - exactly what
+      // compaction/summarization uses.
       "compat": {
         "supportsExplicitPromptCacheMode": false
       }

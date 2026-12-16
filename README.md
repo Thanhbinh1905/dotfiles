@@ -66,20 +66,19 @@ cleanup.
 ### Pi's proxy provider
 
 `home/.pi/agent/models.json` overrides Pi's `openai` provider: it routes through
-the local cliproxyapi endpoint and turns off the explicit prompt-cache mode that
-endpoint rejects, which is what makes compaction and summarization work through
-the proxy. Pi reads only `models.json`; a `models.jsonc` next to it is ignored.
+9router on this machine's Tailscale IP and turns off the explicit prompt-cache
+mode the Codex backend rejects, which is what makes compaction and summarization
+work through the proxy. Pi reads only `models.json`; a `models.jsonc` next to it
+is ignored.
 
 The proxy key is not in this repo and must never be - the repo is public. The
 managed file resolves it at runtime with Pi's documented `!command` syntax, from
-`~/.pi/agent/cliproxyapi.local` (mode `0600`, never copied into the Nix store).
-`./bootstrap.sh` creates that file once, from the literal key in the
-`~/.pi/agent/models.json` it is about to replace, so a machine that already
-works keeps working. A machine with no key anywhere gets a warning naming the
-file, the rest of the switch still runs, and Pi then fails loudly with
+`~/.pi/agent/9router.local` (mode `0600`, never copied into the Nix store).
+Create the key in the 9router dashboard. If the file is missing, `./bootstrap.sh`
+warns and continues, and Pi then fails with
 `Failed to resolve API key for provider "openai" from shell command: cat ...`
 rather than going quietly unauthenticated. Writing the key into that file is the
-only manual step, and only on a machine that has never had one.
+only manual step.
 
 ### Application-owned runtime state
 
@@ -134,6 +133,17 @@ project-agnostic - per-repository rules belong in that repository's own
 Note it is linked directly, not through a `CLAUDE.md` containing `@AGENTS.md`:
 that import resolves relative to `~/.claude/`, so it would look for
 `~/.claude/AGENTS.md`, which nothing creates.
+
+### Own skills
+
+`home/.agents/skills/<name>/` holds skills written for this workstation. Each
+one is linked to `~/.agents/skills/<name>` (Codex, Pi) and
+`~/.claude/skills/<name>` (Claude Code) by its own pair of lines in `home.nix`.
+Skills installed with `npx skills` stay unmanaged in the same folders.
+
+| Skill | What |
+| --- | --- |
+| `business-spec` | Business specification (TÀI LIỆU ĐẶC TẢ) as .docx and Markdown from one template. |
 
 ## What is deliberately not managed
 

@@ -14,10 +14,6 @@
   "workbench.iconTheme": "material-icon-theme",
   "workbench.colorTheme": "Dark+",
   "claudeCode.preferredLocation": "panel",
-  "workbench.editorAssociations": {
-    "*.copilotmd": "vscode.markdown.preview.editor",
-    "*.md": "vscode.markdown.editor"
-  },
   "gitlens.views.scm.grouped.views": {
     "commits": true,
     "branches": true,

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Claude Code status line
-# Shows model, context-window usage, and both rate-limit windows.
+# Shows model, reasoning effort, context-window usage, and both rate-limit windows.
 
 input=$(cat)
 
@@ -9,6 +9,19 @@ GREEN='\033[2;32m'
 YELLOW='\033[2;33m'
 RED='\033[2;31m'
 RESET='\033[0m'
+MODEL_COLOR='\033[1;38;5;141m'
+
+# effort_label prints a short, colored label for a reasoning effort level.
+effort_label() {
+  case "$1" in
+    low) printf '\033[38;5;245mLow%b' "$RESET" ;;
+    medium) printf '\033[38;5;79mMed%b' "$RESET" ;;
+    high) printf '\033[38;5;221mHigh%b' "$RESET" ;;
+    xhigh) printf '\033[38;5;208mXHigh%b' "$RESET" ;;
+    max) printf '\033[1;38;5;203mMax%b' "$RESET" ;;
+    *) return 1 ;;
+  esac
+}
 
 bar() {
   local pct=${1%.*} filled i out color
@@ -48,6 +61,7 @@ countdown() {
 
 eval "$(printf '%s' "$input" | jq -r '
   @sh "model=\(.model.display_name // "")",
+  @sh "effort=\((.effort.level? // .effort? // .reasoning_effort? // .model.effort? // "") | strings)",
   @sh "ctx_pct=\(.context_window.used_percentage // "")",
   @sh "ctx_used=\(.context_window.total_input_tokens // "")",
   @sh "ctx_size=\(.context_window.context_window_size // "")",
@@ -59,7 +73,12 @@ eval "$(printf '%s' "$input" | jq -r '
 
 segments=()
 
-[ -n "$model" ] && segments+=("$(printf "%b%s%b" "$DIM" "$model" "$RESET")")
+[ -n "$model" ] && segments+=("$(printf "%b%s%b" "$MODEL_COLOR" "$model" "$RESET")")
+
+# The session's effort when Claude Code reports it, else the env override, else settings.
+[ -n "$effort" ] || effort=${CLAUDE_CODE_EFFORT_LEVEL:-}
+[ -n "$effort" ] || effort=$(jq -r '.effortLevel // empty' "$HOME/.claude/settings.json" 2>/dev/null)
+if seg=$(effort_label "$(printf '%s' "$effort" | tr '[:upper:]' '[:lower:]')"); then segments+=("$seg"); fi
 
 if [ -n "$ctx_pct" ]; then
   seg=$(bar "$ctx_pct")

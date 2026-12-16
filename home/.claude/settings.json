@@ -1,8 +1,15 @@
 {
+  "env": {
+    "CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "defaultMode": "auto"
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -43,7 +50,7 @@
     "command": "bash \"$HOME/.claude/statusline-command.sh\""
   },
   "enabledPlugins": {
-    "typescript-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": false,
     "gopls-lsp@claude-plugins-official": true
   },
   "effortLevel": "medium",
@@ -91,9 +98,5 @@
       "**Org-specific CLIs**: None configured",
       "routine under /data/Personal/dotfiles/ prefix qualifiers: none configured beyond the trusted repo itself"
     ]
-  },
-  "attribution": {
-    "commit": "",
-    "pr": ""
   }
 }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Roboto,'Segoe UI',Arial,sans-serif;color:#1f2328;background:#fff}
+.app{display:flex;min-height:560px}
+.side{width:210px;border-right:1px solid #e6e8eb;background:#fff}
+.side .lg{padding:16px 18px;font-weight:700;font-size:16px;border-bottom:1px solid #eef0f2}
+.side .it{padding:12px 18px;font-size:14px}
+.side .on{background:#eaf2fe;color:#1a73e8;border-left:3px solid #1a73e8;padding-left:15px}
+.main{flex:1;background:#f4f5f7;padding:24px 32px;position:relative}
+h1{font-size:24px;margin:0 0 16px}
+.grid{background:#fff;border:1px solid #e6e8eb;border-radius:4px;height:420px;opacity:.45}
+.dlg{position:absolute;top:60px;left:50%;transform:translateX(-50%);width:440px;background:#fff;border:2px solid #1a73e8;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.dlg .hd{padding:14px 18px;font-size:17px;font-weight:600;border-bottom:1px solid #eef0f2}
+.dlg .bd{padding:14px 18px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.f label{display:block;font-weight:600;margin-bottom:4px}.f label i{color:#d93025;font-style:normal}
+.in{border:1px solid #c8cdd3;border-radius:4px;padding:7px 10px;background:#fff}
+.row{display:flex;gap:10px}.row .f{flex:1}
+.warn{background:#fef7e0;border:1px solid #f9d97b;border-radius:4px;padding:8px 10px}
+.ft{display:flex;justify-content:flex-end;gap:16px;align-items:center;padding:12px 18px;border-top:1px solid #eef0f2}
+.btn{background:#1a73e8;color:#fff;border-radius:4px;padding:8px 16px;font-weight:600}
+</style></head>
+<body style="width:1000px">
+<div class="app">
+  <div class="side"><div class="lg">Đặt phòng</div><div class="it on">Lịch phòng</div><div class="it">Lịch của tôi</div><div class="it">Danh sách phòng</div></div>
+  <div class="main">
+    <h1>Lịch phòng</h1>
+    <div class="grid"></div>
+    <div class="dlg">
+      <div class="hd">Đặt phòng họp</div>
+      <div class="bd">
+        <div class="f"><label>Phòng <i>*</i></label><div class="in">Phòng họp lớn 3.02 (20 người) ▾</div></div>
+        <div class="row"><div class="f"><label>Bắt đầu <i>*</i></label><div class="in">16/03/2026 09:00</div></div>
+        <div class="f"><label>Kết thúc <i>*</i></label><div class="in">16/03/2026 10:30</div></div></div>
+        <div class="f"><label>Người tham dự</label><div class="in">a@congty.vn, b@congty.vn</div></div>
+        <div class="f"><label>Tiêu đề <i>*</i></label><div class="in">Họp kế hoạch quý 2</div></div>
+        <div class="warn">⚠ Số người tham dự vượt sức chứa của phòng</div>
+      </div>
+      <div class="ft"><span>Hủy bỏ</span><span class="btn">Xác nhận</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

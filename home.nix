@@ -328,6 +328,11 @@ in
       ".pi/agent/AGENTS.md".source = link "home/AGENTS.md";
       ".pi/agent/models.json".source = link "home/.pi/agent/models.json";
       ".pi/agent/settings.json".source = link "home/.pi/agent/settings.json";
+
+      # Own skills, one link per skill: ~/.agents/skills also holds skills installed
+      # by `npx skills`, which records them in ~/.agents/.skill-lock.json.
+      ".agents/skills/business-spec".source = link "home/.agents/skills/business-spec";
+      ".claude/skills/business-spec".source = link "home/.agents/skills/business-spec";
     }
     // lib.optionalAttrs features.ghostty {
       ".config/ghostty/config".source = link "home/.config/ghostty/config";
