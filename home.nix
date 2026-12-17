@@ -19,14 +19,15 @@ let
   };
 
   userThemeExtension = "user-theme@gnome-shell-extensions.gcampax.github.com";
+  fcitx5Package = pkgs.qt6Packages.fcitx5-with-addons.override {
+    addons = [ pkgs.qt6Packages.fcitx5-unikey ];
+  };
   inputMethodSessionVariables = {
     GLFW_IM_MODULE = "ibus";
-    QT_IM_MODULE = "ibus";
-    SDL_IM_MODULE = "ibus";
-    XMODIFIERS = "@im=ibus";
-    IBUS_COMPONENT_PATH = "${config.home.homeDirectory}/.local/share/ibus/component:${pkgs.ibus}/share/ibus/component";
-    # Sandboxed Qt apps such as the Telegram snap cannot access IBus's private
-    # D-Bus socket. Use the restricted IBus portal on the session bus instead.
+    QT_IM_MODULE = "fcitx";
+    QT_IM_MODULES = "wayland;fcitx";
+    SDL_IM_MODULE = "fcitx";
+    XMODIFIERS = "@im=fcitx";
     IBUS_USE_PORTAL = "1";
   };
 
@@ -229,10 +230,7 @@ in
       gh
     ])
     ++ lib.optionals features.ghostty [ ghostty ]
-    ++ lib.optionals features.inputMethod [
-      ibus
-      ibus-engines.bamboo
-    ]
+    ++ lib.optionals features.inputMethod [ fcitx5Package ]
     ++ lib.optionals features.developerTools [
       glab
       go
@@ -260,17 +258,17 @@ in
   fonts.fontconfig.enable = features.gui;
 
   home.sessionVariables = lib.mkIf features.inputMethod inputMethodSessionVariables;
+  home.sessionSearchVariables.QT_PLUGIN_PATH = lib.mkIf features.inputMethod [
+    "${fcitx5Package}/${pkgs.qt6.qtbase.qtPluginPrefix}"
+  ];
   systemd.user.sessionVariables = lib.mkIf features.inputMethod inputMethodSessionVariables;
 
-  # GNOME Shell only connects to IBus when this exact unit name exists;
-  # otherwise it tries to spawn ibus-daemon from its own PATH, which has no Nix
-  # profile. Mirrors upstream's unit, but always passes --xim because the distro
-  # Xwayland hook points at the removed /usr/libexec/ibus-x11. Starting after
-  # gnome-session-initialized guarantees WAYLAND_DISPLAY is set, so the daemon
-  # writes the bus address file that Wayland clients and GNOME Shell read.
+  # GNOME Shell starts this exact IBus session unit. Fcitx owns the IBus D-Bus
+  # protocol through its frontend; starting after session initialization makes
+  # it publish the address under the normal XDG config home with Wayland set.
   systemd.user.services."org.freedesktop.IBus.session.GNOME" = lib.mkIf features.inputMethod {
     Unit = {
-      Description = "IBus Daemon for GNOME";
+      Description = "Fcitx 5 IBus frontend for GNOME";
       CollectMode = "inactive-or-failed";
       Requisite = [ "gnome-session-initialized.target" ];
       After = [ "gnome-session-initialized.target" ];
@@ -280,7 +278,7 @@ in
     Service = {
       Type = "dbus";
       BusName = "org.freedesktop.IBus";
-      ExecStart = "${pkgs.ibus}/bin/ibus-daemon --panel disable --xim --cache=refresh";
+      ExecStart = "${fcitx5Package}/bin/fcitx5 --replace";
       Environment = lib.mapAttrsToList (name: value: "${name}=${value}") inputMethodSessionVariables;
       Restart = "on-abnormal";
       TimeoutStopSec = 5;
@@ -321,11 +319,14 @@ in
       ".oh-my-zsh".source = ohMyZsh;
     }
     // lib.optionalAttrs features.inputMethod {
-      ".local/share/ibus/component/bamboo.xml".source =
-        "${pkgs.ibus-engines.bamboo}/share/ibus/component/bamboo.xml";
-      ".local/share/ibus-bamboo".source =
-        "${pkgs.ibus-engines.bamboo}/share/ibus-bamboo";
-      # D-Bus activates this service for sandboxed clients using IBUS_USE_PORTAL.
+      ".config/fcitx5/profile".source = link "home/.config/fcitx5/profile";
+      ".config/fcitx5/conf/unikey.conf".source = link
+        "home/.config/fcitx5/conf/unikey.conf";
+      ".config/autostart/org.fcitx.Fcitx5.desktop".text = ''
+        [Desktop Entry]
+        Type=Application
+        Hidden=true
+      '';
       ".local/share/dbus-1/services/org.freedesktop.portal.IBus.service".source =
         "${pkgs.ibus}/share/dbus-1/services/org.freedesktop.portal.IBus.service";
     }
