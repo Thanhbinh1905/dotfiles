@@ -145,6 +145,7 @@ Other skills installed with `npx skills` stay unmanaged in the same folders.
 | --- | --- |
 | `axi` | AXI principles and scaffolding for building agent-ergonomic CLI tools. |
 | `business-spec` | Business specification (TÀI LIỆU ĐẶC TẢ) as .docx and Markdown from one template. |
+| `vision` | Evidence-based project vision skill, vendored unchanged from `kunchenguid/vision` at `acf4d656188e55ce9633774e4d0c848e9ae49a02`. |
 
 ## What is deliberately not managed
 
