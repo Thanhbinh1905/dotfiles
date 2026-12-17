@@ -139,10 +139,11 @@ that import resolves relative to `~/.claude/`, so it would look for
 `home/.agents/skills/<name>/` holds skills written for this workstation. Each
 one is linked to `~/.agents/skills/<name>` (Codex, Pi) and
 `~/.claude/skills/<name>` (Claude Code) by its own pair of lines in `home.nix`.
-Skills installed with `npx skills` stay unmanaged in the same folders.
+Other skills installed with `npx skills` stay unmanaged in the same folders.
 
 | Skill | What |
 | --- | --- |
+| `axi` | AXI principles and scaffolding for building agent-ergonomic CLI tools. |
 | `business-spec` | Business specification (TÀI LIỆU ĐẶC TẢ) as .docx and Markdown from one template. |
 
 ## What is deliberately not managed

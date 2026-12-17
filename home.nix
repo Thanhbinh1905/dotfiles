@@ -331,6 +331,8 @@ in
 
       # Own skills, one link per skill: ~/.agents/skills also holds skills installed
       # by `npx skills`, which records them in ~/.agents/.skill-lock.json.
+      ".agents/skills/axi".source = link "home/.agents/skills/axi";
+      ".claude/skills/axi".source = link "home/.agents/skills/axi";
       ".agents/skills/business-spec".source = link "home/.agents/skills/business-spec";
       ".claude/skills/business-spec".source = link "home/.agents/skills/business-spec";
     }
