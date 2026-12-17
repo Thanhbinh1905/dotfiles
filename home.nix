@@ -312,6 +312,11 @@ in
       ".config/nix/nix.conf".text = "experimental-features = nix-command flakes\n";
     }
     // lib.optionalAttrs features.shell {
+      ".bash_profile".source = link "home/.bash_profile";
+      ".bashrc".source = link "home/.bashrc";
+      ".profile".source = link "home/.profile";
+      ".zprofile".source = link "home/.zprofile";
+      ".zshenv".source = link "home/.zshenv";
       ".zshrc".source = link "home/.zshrc";
       ".oh-my-zsh".source = ohMyZsh;
     }
