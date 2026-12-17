@@ -335,6 +335,8 @@ in
       ".claude/skills/axi".source = link "home/.agents/skills/axi";
       ".agents/skills/business-spec".source = link "home/.agents/skills/business-spec";
       ".claude/skills/business-spec".source = link "home/.agents/skills/business-spec";
+      ".agents/skills/vision".source = link "home/.agents/skills/vision";
+      ".claude/skills/vision".source = link "home/.agents/skills/vision";
     }
     // lib.optionalAttrs features.ghostty {
       ".config/ghostty/config".source = link "home/.config/ghostty/config";
