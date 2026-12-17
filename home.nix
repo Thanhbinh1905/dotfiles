@@ -24,8 +24,7 @@ let
   };
   inputMethodSessionVariables = {
     GLFW_IM_MODULE = "ibus";
-    QT_IM_MODULE = "fcitx";
-    QT_IM_MODULES = "wayland;fcitx";
+    QT_IM_MODULE = "ibus";
     SDL_IM_MODULE = "fcitx";
     XMODIFIERS = "@im=fcitx";
     IBUS_USE_PORTAL = "1";
@@ -258,9 +257,6 @@ in
   fonts.fontconfig.enable = features.gui;
 
   home.sessionVariables = lib.mkIf features.inputMethod inputMethodSessionVariables;
-  home.sessionSearchVariables.QT_PLUGIN_PATH = lib.mkIf features.inputMethod [
-    "${fcitx5Package}/${pkgs.qt6.qtbase.qtPluginPrefix}"
-  ];
   systemd.user.sessionVariables = lib.mkIf features.inputMethod inputMethodSessionVariables;
 
   # GNOME Shell starts this exact IBus session unit. Fcitx owns the IBus D-Bus

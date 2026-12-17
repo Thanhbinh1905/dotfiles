@@ -58,15 +58,17 @@ starts Fcitx through GNOME's `org.freedesktop.IBus.session.GNOME` unit. A
 `Hidden=true` desktop entry suppresses the package's separate autostart. GNOME
 uses Fcitx's IBus-protocol frontend on Wayland; its source remains the US XKB
 keyboard while Fcitx manages Unikey. GTK input-module variables stay unset, so
-GTK Wayland apps use GNOME's native input path. Qt, SDL, and XIM use Fcitx;
-GLFW uses the IBus compatibility route.
+GTK Wayland apps use GNOME's native input path. Qt keeps `QT_IM_MODULE=ibus`
+and uses Fcitx's IBus-protocol frontend. SDL and XIM use Fcitx; GLFW uses IBus.
+The Nix Qt plugin path is not injected into distro or sandboxed runtimes.
 
 The IBus daemon and Bamboo engine are no longer managed. The Nix IBus output is
 retained only for `org.freedesktop.portal.IBus`, used by sandboxed clients such
-as the Telegram Snap through `IBUS_USE_PORTAL=1`. The native Telegram package is
-independent and does not alter the Snap, its data, or AppArmor policy. Do not
-purge the distribution's IBus packages; GNOME and applications may depend on
-their libraries or compatibility services.
+as the Telegram Snap through `IBUS_USE_PORTAL=1`. This keeps the existing Qt
+IBus module and portal route instead of requiring the Nix Fcitx Qt plugin in the
+Snap. The native Telegram package is independent and does not alter the Snap,
+its data, or AppArmor policy. Do not purge the distribution's IBus packages;
+GNOME and applications may depend on their libraries or compatibility services.
 
 ### Pi's proxy provider
 
