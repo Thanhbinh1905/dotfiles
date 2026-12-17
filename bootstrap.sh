@@ -10,8 +10,8 @@ Usage: bootstrap.sh [--check|--appearance]
   --check       Evaluate and dry-build the activation package, changing nothing.
   --appearance  Apply only the GNOME appearance and input-source keys.
 
-Existing files that Home Manager wants to own are renamed to <file>.bak
-instead of blocking the run.
+Existing files that Home Manager wants to own are renamed to
+<file>.bak-<timestamp>-<pid> instead of blocking the run.
 USAGE
 }
 
@@ -94,4 +94,5 @@ if [[ -e "$dotfiles_link" && ! -L "$dotfiles_link" ]]; then
 fi
 ln -sfn -- "$repo_dir" "$dotfiles_link"
 
-nix run "$repo_dir#home-manager" -- switch -b bak --flake "$repo_dir#$username"
+backup_suffix="bak-$(date +%Y%m%d%H%M%S)-$$"
+nix run "$repo_dir#home-manager" -- switch -b "$backup_suffix" --flake "$repo_dir#$username"

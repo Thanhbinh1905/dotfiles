@@ -68,5 +68,5 @@ When updating this file, preserve this bar for all agents and keep entries conci
 ## Commands
 
 - `./bootstrap.sh --check` - evaluate and dry-build, change nothing.
-- `./bootstrap.sh` - link `~/.dotfiles` and switch. Conflicting files become `<file>.bak`.
+- `./bootstrap.sh` - link `~/.dotfiles` and switch. Conflicting files become `<file>.bak-<timestamp>-<pid>`.
 - `./bootstrap.sh --appearance` - apply only the `dconf` keys, no generation.
