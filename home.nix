@@ -41,6 +41,15 @@ let
     rev = "2026-09-10";
     hash = "sha256-P4zevOTHd7KKLj3a9wkaY96tMFMg7iZEpz3NkbdyTwM=";
   };
+  whiteSurIconTheme = pkgs.whitesur-icon-theme.overrideAttrs (_: {
+    version = "2026-09-10";
+    src = pkgs.fetchFromGitHub {
+      owner = "vinceliuice";
+      repo = "WhiteSur-icon-theme";
+      tag = "2026-09-10";
+      hash = "sha256-LeSXzFZK12Q0MVG7OxijRF3OJC6EsFx7ehg9iRp75ac=";
+    };
+  });
   macTahoeGtkTheme = pkgs.stdenv.mkDerivation {
     pname = "mactahoe-gtk-theme";
     version = "2026-09-10";
@@ -370,7 +379,7 @@ in
       ".themes/MacTahoe-Dark".source = macTahoeTheme;
       ".config/gtk-4.0".source = "${macTahoeLibadwaita}/.config/gtk-4.0";
       ".local/share/icons/WhiteSur".source =
-        "${pkgs.whitesur-icon-theme}/share/icons/WhiteSur";
+        "${whiteSurIconTheme}/share/icons/WhiteSur";
       ".local/share/icons/WhiteSur-cursors".source =
         "${pkgs.whitesur-cursors}/share/icons/WhiteSur-cursors";
     };
