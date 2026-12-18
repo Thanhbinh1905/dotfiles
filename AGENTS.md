@@ -7,8 +7,8 @@ the default evaluates to the current workstation:
 - **Appearance**, pinned in Nix: MacTahoe GTK theme with WhiteSur icon/cursor, GNOME `dconf`
   keys, dash-to-dock, fonts, desktop portals, VS Code settings, the User Themes
   activation, and native Telegram.
-- **Vietnamese input**, pinned in Nix: IBus Bamboo, its session variables, and
-  the linked engine files.
+- **Vietnamese input**, pinned in Nix: Fcitx5 with Unikey, GNOME's IBus
+  protocol frontend, and the sandboxed-app IBus portal bridge.
 - **Config files**, symlinked out of the Nix store with `mkOutOfStoreSymlink`
   through `~/.dotfiles`. Editing a file under `home/` takes effect immediately;
   no rebuild.
@@ -23,7 +23,7 @@ linked files:
 - `gui`: the Appearance piece above, including native Telegram. The separate
   Telegram Snap stays unmanaged.
 - `liveWallpaper`: Hidamari autostart, active only when `gui` is enabled.
-- `inputMethod`: IBus Bamboo and its engine files.
+- `inputMethod`: Fcitx5-Unikey, its GNOME IBus-protocol service, and config.
 - `ghostty`: the Ghostty package and config.
 - `herdr`: the Herdr package and config.
 - `shell`: zsh, the vendored dracula oh-my-zsh bundle, and `.zshrc`.

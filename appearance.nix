@@ -17,17 +17,11 @@
     icon-theme = "WhiteSur";
   };
 
+  # Fcitx uses GNOME's IBus D-Bus protocol, not an IBus engine source.
+  # Keep GNOME's physical keyboard layout as the source; Fcitx manages Unikey.
   "org/gnome/desktop/input-sources".sources = map hmLib.gvariant.mkTuple [
-    [ "ibus" "Bamboo" ]
     [ "xkb" "us" ]
   ];
-
-  "desktop/ibus/general" = {
-    enable-by-default = true;
-    engines-order = [ "Bamboo" ];
-    preload-engines = [ "Bamboo" ];
-    use-global-engine = true;
-  };
 
   # Right-side floating dock. Transparency follows the Shell theme (glass)
   # instead of a flat custom color; Blur My Shell blurs behind it.

@@ -30,7 +30,7 @@ moved something - without building a generation:
 
 Nix manages the desktop appearance, native Telegram, and Vietnamese input:
 MacTahoe dark theme, WhiteSur icons and cursors, the GNOME User Themes extension,
-dash-to-dock geometry, dark colour scheme, IBus Bamboo, and oh-my-zsh with the
+dash-to-dock geometry, dark colour scheme, Fcitx5-Unikey, and oh-my-zsh with the
 dracula prompt. Change `home.nix` or `appearance.nix`, then run `./bootstrap.sh`.
 
 `appearance.nix` holds every `dconf` key exactly once. `home.nix` feeds it to
@@ -48,20 +48,27 @@ through `~/.dotfiles` with `mkOutOfStoreSymlink`. The file in this repo *is* the
 live config: edit `home/.zshrc` or `home/.config/nvim/` and the change is
 already in effect. No rebuild.
 
-Managed this way: zsh, ghostty, neovim, herdr, VS Code `settings.json`, and the
-agent settings for Claude and Pi.
+Managed this way: zsh, ghostty, neovim, herdr, Fcitx5 profile files, VS Code
+`settings.json`, and the agent settings for Claude and Pi.
 
-### Telegram and IBus
+### Vietnamese input
 
-The `gui` feature installs native Telegram from Nix. It does not remove the
-Telegram Snap, change its data, or alter its AppArmor policy. After merging this
-configuration, run `./bootstrap.sh` and launch the native Telegram package to
-sign in and test Vietnamese typing. Signing in is required for that test.
+The `inputMethod` feature installs Fcitx5 with the Unikey addon. Home Manager
+starts Fcitx through GNOME's `org.freedesktop.IBus.session.GNOME` unit. A
+`Hidden=true` desktop entry suppresses the package's separate autostart. GNOME
+uses Fcitx's IBus-protocol frontend on Wayland; its source remains the US XKB
+keyboard while Fcitx manages Unikey. GTK input-module variables stay unset, so
+GTK Wayland apps use GNOME's native input path. Qt keeps `QT_IM_MODULE=ibus`
+and uses Fcitx's IBus-protocol frontend. SDL and XIM use Fcitx; GLFW uses IBus.
+The Nix Qt plugin path is not injected into distro or sandboxed runtimes.
 
-Ubuntu may retain `/etc/xdg/Xwayland-session.d/10-ibus-x11` after the apt IBus
-package was removed. If the hook remains, remove the registered package
-manually with `sudo dpkg --purge ibus`. Home Manager does not run privileged
-cleanup.
+The IBus daemon and Bamboo engine are no longer managed. The Nix IBus output is
+retained only for `org.freedesktop.portal.IBus`, used by sandboxed clients such
+as the Telegram Snap through `IBUS_USE_PORTAL=1`. This keeps the existing Qt
+IBus module and portal route instead of requiring the Nix Fcitx Qt plugin in the
+Snap. The native Telegram package is independent and does not alter the Snap,
+its data, or AppArmor policy. Do not purge the distribution's IBus packages;
+GNOME and applications may depend on their libraries or compatibility services.
 
 ### Pi's proxy provider
 
