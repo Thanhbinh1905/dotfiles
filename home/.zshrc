@@ -58,5 +58,4 @@ alias css='cswap switch'
 # Enable Claude Code function-hooks (Firstmate calm mode)
 export CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1
 
-# Pi
 export PATH="/home/thanhbinh/.pi/agent/bin:$PATH"
