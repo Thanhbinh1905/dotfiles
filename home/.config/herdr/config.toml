@@ -67,12 +67,13 @@ mobile_width_threshold = 100
 sidebar_start_collapsed = true
 sidebar_collapsed_mode = "hidden"
 
+status_indicators = "dots"
 [theme]
-name = "nord"
+name = "tokyo-night"
 auto_switch = false
 
 [ui.sound]
 enabled = false
 
 [ui.toast]
-delivery = "herdr"
+delivery = "off"
