@@ -9,7 +9,7 @@ let
   # current machine; set a feature to false for a leaner setup.
   features = {
     gui = true;
-    liveWallpaper = true;
+    liveWallpaper = false;
     inputMethod = true;
     ghostty = true;
     herdr = true;
@@ -291,6 +291,9 @@ in
   # GNOME keyring's agent cannot unlock a passphrase key without a GUI prompt,
   # so SSH fails in Herdr panes and agents. Keys are added once per login with ssh-add.
   services.ssh-agent.enable = features.developerTools;
+  systemd.user.services.ssh-agent.Service.ExecStartPre = [
+    "${pkgs.coreutils}/bin/rm -f %t/ssh-agent"
+  ];
 
   programs.git = lib.mkIf features.developerTools {
     enable = true;
@@ -316,6 +319,7 @@ in
     }
     // lib.optionalAttrs features.inputMethod {
       ".config/fcitx5/profile".source = link "home/.config/fcitx5/profile";
+      ".config/fcitx5/config".source = link "home/.config/fcitx5/config";
       ".config/fcitx5/conf/unikey.conf".source = link
         "home/.config/fcitx5/conf/unikey.conf";
       ".config/autostart/org.fcitx.Fcitx5.desktop".text = ''
@@ -348,6 +352,10 @@ in
       ".claude/skills/business-spec".source = link "home/.agents/skills/business-spec";
       ".agents/skills/vision".source = link "home/.agents/skills/vision";
       ".claude/skills/vision".source = link "home/.agents/skills/vision";
+      ".agents/skills/design-ui".source = link "home/.agents/skills/design-ui";
+      ".claude/skills/design-ui".source = link "home/.agents/skills/design-ui";
+      ".agents/skills/ui-review".source = link "home/.agents/skills/ui-review";
+      ".claude/skills/ui-review".source = link "home/.agents/skills/ui-review";
     }
     // lib.optionalAttrs features.ghostty {
       ".config/ghostty/config".source = link "home/.config/ghostty/config";
