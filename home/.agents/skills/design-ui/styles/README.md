@@ -3,7 +3,7 @@
 Looks the user has approved. Each style lives in its own folder with two files:
 
 - `STYLE.md`: the idea in one paragraph, the signature moves, components, motion, type, what to avoid, and a live reference.
-- `tokens.css`: every color, radius, shadow, font and timing as CSS custom properties, with contrast ratios in comments.
+- `tokens.css`: every color, radius, shadow, font and timing as CSS custom properties.
 
 | Style | Feel | Approved for | Reference |
 | --- | --- | --- | --- |
