@@ -5,7 +5,7 @@ description: The user's own UI taste, design process, quality checklist and styl
 
 # design-ui
 
-How this user wants interfaces made. [taste.md](taste.md) says what they like; [styles/](styles/README.md) holds the looks they have approved; [checklist.md](checklist.md) is the floor every screen must clear. The craft itself (layout, type, motion, copy) comes from the `impeccable` skill: this skill decides *what* to build and *when it is done*.
+How to make interfaces that fit the user's general preferences. [taste.md](taste.md) says what they like; [styles/](styles/README.md) holds the looks they have approved; [checklist.md](checklist.md) is the floor every screen must clear. The craft itself (layout, type, motion, copy) comes from the `impeccable` skill: this skill decides *what* to build and *when it is done*.
 
 The user judges two things: does it fit the product, and is it slop. Never ask them about fonts, colors or spacing; show rendered options instead.
 
@@ -20,7 +20,7 @@ After the user rejects the same screen twice, treat it as a Redesign and reopen 
 
 ## Steps
 
-1. **Read** [taste.md](taste.md) (General plus this project's section), the index in [styles/README.md](styles/README.md) and [checklist.md](checklist.md). Open the running app, the sources and prior screenshots. Pick the [Viewports](#viewports). If an essential source is missing, ask; never fill a gap with a scaffold or invented requirements.
+1. **Read** [taste.md](taste.md), the index in [styles/README.md](styles/README.md) and [checklist.md](checklist.md). Open the running app, the sources and prior screenshots. Pick the [Viewports](#viewports). If an essential source is missing, ask; never fill a gap with a scaffold or invented requirements.
 
 2. **Find the direction.**
    - The project already has a look (a `DESIGN.md`, a style named in its docs, or a shipped UI the user kept): keep it and go to step 4.
@@ -38,7 +38,7 @@ After the user rejects the same screen twice, treat it as a Redesign and reopen 
 
 ## Viewports
 
-Choose by who uses the product and on what; the project's section in taste.md wins.
+Choose by who uses the product and on what. Product-specific requirements win over these defaults.
 
 - **Phone app:** 390x844 primary, 320 wide for reflow, 1280x800 when also used on a computer.
 - **Desktop console or dashboard:** 1366x768 primary, then 1920x1080, 1280x800 and 1024x768; phones only for reflow at 390 and 320 wide, without the Touch section.
@@ -46,12 +46,12 @@ Choose by who uses the product and on what; the project's section in taste.md wi
 
 ## Learn
 
-This skill gets better each time it works with the user. Write the lesson the same day, in this skill's own files (they live in the user's dotfiles, `home/.agents/skills/design-ui/`).
+Keep general preferences in this skill's own files (they live in the user's dotfiles, `home/.agents/skills/design-ui/`). Keep project-specific reactions, evidence, and lessons in the project where they happened.
 
-- **Every reaction** gets a dated line in taste.md's evidence log: project, what was shown, what they chose or rejected, their words.
-- **A correction that can recur becomes a rule**, written so a screenshot passes or fails it ("no how-to sentence on everyday screens"), never a mood ("they didn't like the text"). A rule a screenshot can check goes in checklist.md; a direction or preference goes in taste.md's Settled list, General only when it holds beyond one project.
+- **Record project-specific reactions** in the project where they happened. Keep only preferences that hold across projects in this skill's files.
+- **A correction that can recur becomes a rule**, written so a screenshot passes or fails it ("no how-to sentence on everyday screens"), never a mood ("they didn't like the text"). A rule a screenshot can check goes in checklist.md; a direction or preference goes in taste.md only when it holds across projects.
 - **A review miss** (the user calls slop something the checklist and `ui-review` passed) adds the missing tell to checklist.md's Slop list, or a check to `ui-review`, with the date and screen.
-- **A new rule that contradicts an old one replaces it.** Keep the old rule's evidence line; delete the rule.
+- **A new rule that contradicts an old one replaces it.** Keep the old rule's evidence in the project where it happened; delete the old rule.
 - **A chosen new look the user wants to keep** joins the library as [styles/README.md](styles/README.md) describes.
 
 ## In Posse
