@@ -2,7 +2,7 @@
 
 A page from a school notebook: lined paper with a red margin, everything outlined in pen, important words swept with a yellow highlighter, notes taped on. Warm and playful, but every control is a real, readable HTML element underneath the sketchiness. Live reference: syncem `web/ui/index.css` and `web/login.html` (github.com/Thanhbinh1905/syncem).
 
-Tokens: [tokens.css](tokens.css). Use them by name.
+Tokens: [tokens.css](tokens.css). Use them by name; the ratios in its comments are the contrast budget.
 
 ## Signature moves
 
