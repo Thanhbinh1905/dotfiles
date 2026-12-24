@@ -1,53 +1,44 @@
-/* Notebook tokens. Copy into the project and build components on these names.
-   Contrast ratios are WCAG 2 values against --paper (p) or --card (c).
-   Text tokens all reach 4.5:1; decorative tokens are marked and never carry body text. */
 :root {
-  /* Surfaces */
-  --paper: #fbf8ef;           /* page: lined notebook paper */
-  --rule: #d3e0ef;            /* ruled lines, decorative */
-  --margin-line: #f3b0aa;     /* red margin, decorative */
-  --card: #fffdf7;            /* cards, sheets, inputs */
-  --note: #fff3a8;            /* sticky notes, toasts */
-  --tint-blue: #e3ecf7;       /* folder thumbs, inactive tabs */
-  --tint-yellow: #fbe9a6;     /* hover, current tab, logo note */
+  --paper: #fbf8ef;
+  --rule: #d3e0ef;
+  --margin-line: #f3b0aa;
+  --card: #fffdf7;
+  --note: #fff3a8;
+  --tint-blue: #e3ecf7;
+  --tint-yellow: #fbe9a6;
 
-  /* Ink (text) */
-  --ink: #2b2f3a;             /* 12.6 p: body, borders, icons */
-  --ink-2: #5a6170;           /* 5.9 p: secondary text */
-  --muted: #6a7080;           /* 4.7 p: meta, placeholders; the lightest text allowed */
-  --dash: #d7d3c8;            /* dashed dividers, decorative (1.5 c) */
+  --ink: #2b2f3a;
+  --ink-2: #5a6170;
+  --muted: #6a7080;
+  --dash: #d7d3c8;
 
-  /* Accents */
-  --coral: #ff5a4e;           /* decorative: scribbles, rings, drop zone; text only at >= 24px */
-  --coral-ink: #c4352a;       /* 5.1 p: accent text; primary button fill (white text 5.4) */
-  --blue: #2f7de1;            /* decorative strokes, doodles, focus outline */
-  --blue-ink: #2167c4;        /* 5.2 p: links, progress text */
-  --blue-soft: #a9c6e8;       /* tape, hatching */
-  --green-ink: #1f7a38;       /* 5.1 p: success text */
-  --danger: #b52c22;          /* 5.9 p: destructive text and button fill (white 6.3) */
-  --marker: #ffe14d;          /* highlighter behind ink (ink on marker 10.3) */
+  --coral: #ff5a4e;
+  --coral-ink: #c4352a;
+  --blue: #2f7de1;
+  --blue-ink: #2167c4;
+  --blue-soft: #a9c6e8;
+  --green-ink: #1f7a38;
+  --danger: #b52c22;
+  --marker: #ffe14d;
 
-  /* Hand-drawn shapes: irregular elliptical radii read as a pen outline */
-  --r1: 255px 15px 225px 15px / 15px 225px 15px 255px;   /* large cards, primary buttons */
-  --r2: 15px 225px 15px 255px / 255px 15px 225px 15px;   /* the mirror, for neighbours */
-  --r3: 12px 8px 14px 9px / 9px 13px 8px 12px;           /* small boxes: thumbs, inputs */
+  --r1: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --r2: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  --r3: 12px 8px 14px 9px / 9px 13px 8px 12px;
   --r4: 9px 13px 8px 12px / 12px 8px 14px 9px;
-  --stroke: 2px;              /* frames; 2.5px for buttons and dialogs */
-  --shadow: 3px 4px 0 rgba(43, 47, 58, .14);             /* offset, unblurred: a pencil shadow */
-  --shadow-press: 3px 3px 0 var(--ink);                  /* buttons; collapses to 0 on :active */
+  --stroke: 2px;
+  --shadow: 3px 4px 0 rgba(43, 47, 58, .14);
+  --shadow-press: 3px 3px 0 var(--ink);
 
-  /* Type */
   --hand: "Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --text: 19px;               /* Patrick Hand runs small: 19px reads like a 16px sans */
+  --text: 19px;
   --leading: 1.35;
-  --rule-gap: 32px;           /* ruled-line pitch; textareas use it as line-height */
+  --rule-gap: 32px;
 
-  /* Motion */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
-  --t-fast: .1s;              /* press */
-  --t-ui: .22s;               /* sheets, toasts */
-  --t-marker: .35s;           /* highlighter sweep */
+  --t-fast: .1s;
+  --t-ui: .22s;
+  --t-marker: .35s;
 
   color-scheme: light;
 }
