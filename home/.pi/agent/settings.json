@@ -2,7 +2,7 @@
   "theme": "dark",
   "defaultProvider": "openai",
   "defaultModel": "gpt-5.6-luna",
-  "defaultThinkingLevel": "xhigh",
+  "defaultThinkingLevel": "medium",
   "packages": [
     "npm:pi-web-access"
   ],
@@ -10,6 +10,7 @@
     "+skills/writing-for-agents/SKILL.md"
   ],
   "hideThinkingBlock": false,
+  "lastChangelogVersion": "1.10.0",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
   }

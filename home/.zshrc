@@ -51,7 +51,12 @@ fi
 rehash
 
 alias pvent='source .venv/bin/activate'
-alias cc='claude --dangerously-skip-permissions'
+alias cc='claude --dangerously-skip-permissions --dangerously-allow-code-execution'
+alias csl='cswap list'
+alias css='cswap switch'
 
 # Enable Claude Code function-hooks (Firstmate calm mode)
 export CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1
+
+# Pi
+export PATH="/home/thanhbinh/.pi/agent/bin:$PATH"
